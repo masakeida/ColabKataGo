@@ -94,8 +94,24 @@ else:
     raise RuntimeError("KataGo バイナリの抽出に失敗しました。")
 
 # 起動用ラッパースクリプト
-wrapper_script = """#!/bin/bash
-export LD_LIBRARY_PATH=/usr/lib64-nvidia:/usr/lib/x86_64-linux-gnu:/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+from pathlib import Path
+
+nvidia_root = Path("/usr/local/lib/python3.13/dist-packages/nvidia")
+
+lib_dirs = sorted(
+    str(p) for p in nvidia_root.glob("*/lib") if p.is_dir()
+)
+
+base_dirs = [
+    "/usr/lib64-nvidia",
+    "/usr/lib/x86_64-linux-gnu",
+    "/usr/local/cuda/lib64",
+]
+
+library_path = ":".join(base_dirs + lib_dirs)
+
+wrapper_script = f"""#!/bin/bash
+export LD_LIBRARY_PATH="{library_path}:$LD_LIBRARY_PATH"
 exec /usr/local/bin/katago "$@"
 """
 
