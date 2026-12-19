@@ -181,7 +181,7 @@ with open('/content/katago_human5k.cfg', 'w') as f:
     f.write(katago_cfg_content)
 
 if not os.path.exists("/content/kata1.bin.gz"):
-    model_url = "https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-tf3-b11c768-s12382M-d6533M.bin.gz"
+    model_url = "https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-tf3-b11c768-s12652M-d6659M.bin.gz"
 
     req = urllib.request.Request(
         model_url,
