@@ -37,7 +37,7 @@ time.sleep(2)
 
 
 # ==============================================================================
-# 2. KataGo v1.18.2 (CUDA 12.1 / cuDNN 9.8 版) の配置
+# 2. KataGo v1.19.0 (CUDA 13.2 / cuDNN 9.24.0 版) の配置
 # ==============================================================================
 print("2/5: CUDA版 KataGo バイナリと依存ライブラリを配置中...")
 
@@ -55,13 +55,13 @@ subprocess.run(
     shell=True
 )
 
-# KataGo 1.18.2 CUDA 12.1 + cuDNN 9.8
+# KataGo 1.19.0 CUDA 13.2 + cuDNN 9.24.0
 subprocess.run(
     "rm -rf /content/katago.zip /content/katago_bin /usr/local/bin/katago",
     shell=True
 )
 
-url = "https://github.com/lightvector/KataGo/releases/download/v1.18.2/katago-v1.18.2-cuda12.5-cudnn9.8.0-linux-x64.zip"
+url = "https://github.com/lightvector/KataGo/releases/download/v1.19.0/katago-v1.19.0-cuda13.2-cudnn9.24.0-linux-x64.zip"
 
 req = urllib.request.Request(
     url,
