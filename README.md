@@ -20,7 +20,7 @@ Cloudflare SSH トンネルを経由するために、Windows の PowerShell で
 winget install --id Cloudflare.cloudflared
 ```
 
-## Google Colab でスクリプトを実行。
+## Google Colab でスクリプトを実行
 
 ランタイムとしてT4などのGPUを選択してください。セルにスクリプトを入れて実行してください。ColabKataGo.py は KataGo そのまま、ColabKataGoHuman1d.py は人間モデルを用いて初段レベルに調整されたものです。スクリプトの ```humanSLProfile = preaz_1d``` を書き換えることで、20k から 9d を選択できます。
 
